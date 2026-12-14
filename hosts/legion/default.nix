@@ -1,5 +1,6 @@
 { config, lib, inputs, pkgs, ... }: {
     # Include AMD Microcode
+    boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
     programs.nix-ld.enable = true;
     hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     hardware.enableRedistributableFirmware = true;
