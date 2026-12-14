@@ -20,6 +20,7 @@
     imports = [
         ./filesystems.nix
         ./network.nix
+        ./packages.nix
         ./swap.nix
         ./syncthing.nix
     ];
