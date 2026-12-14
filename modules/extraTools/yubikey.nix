@@ -42,4 +42,5 @@
         MODULE_PATH = ${pkgs.opensc}/lib/pkcs11/opensc-pkcs11.so
         init = 0
     '';
+    hardware.gpgSmartcards.enable = true;
 }
