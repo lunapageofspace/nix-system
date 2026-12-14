@@ -48,10 +48,12 @@
     services.resolved.enable = true;
     services.avahi = {
         enable = true;
-        publish = {
-            enable = true;
-            domain = true;
-            userServices = true;
+        settings = {
+            publish = {
+                enable = true;
+                domain = true;
+                userServices = true;
+            };
         };
     };
 }
