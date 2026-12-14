@@ -6,7 +6,6 @@
     # Support NTFS (really I think this just tells nix we need the kernel module for ntfs)
     boot.supportedFilesystems = [ "ntfs" ];
 
-    boot.initrd.systemd.enable = true;
     #boot.initrd.luks.fido2Support = true;
     boot.initrd.luks.devices = {
         # Enciphered Boot Drive
