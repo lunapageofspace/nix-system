@@ -9,6 +9,7 @@
     hardware    ? { },
     extra       ? { },
     extraModules ? [ ],
+    extraSpecialArgs ? { },
     lib ? inputs.nixpkgs.lib,
     ...
 }@args:
@@ -25,7 +26,7 @@ let
     specialArgs = {
         inherit inputs version pkgs-unstable hardware extra desktop primaryUser;
         hostname = name;
-    };
+    } // extraSpecialArgs;
 in lib.nixosSystem {
     inherit system specialArgs;
     modules = [
@@ -39,11 +40,12 @@ in lib.nixosSystem {
         inputs.home-manager.nixosModules.home-manager
         { 
             system.stateVersion = version;
-            nixpkgs.pkgs = pkgs;
-            # disable nixpkgs.config and nixpkgs.overlays
-            imports = [
-                (modulesPath + "/misc/nixpkgs/read-only.nix")
-            ];
+            #nixpkgs.pkgs = pkgs;
+            nixpkgs = {
+                hostPlatform = system;
+                overlays = [ (import ../overlays/pkgs) ];
+                config.allowUnfree = true;
+            };
             # Configure HomeManager
             home-manager = {
                 useGlobalPkgs   = true;

@@ -2,15 +2,17 @@
     description = "Nixos system configurations";
 
     inputs = {
-        nixpkgs.url         = "github:NixOS/nixpkgs/nixos-26.11";
-        nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+        nixos-hardware.url    = "github:NixOS/nixos-hardware";
+        nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
+        nixpkgs-unstable.url  = "github:NixOS/nixpkgs/nixos-unstable";
+        nixpkgs.url           = "github:NixOS/nixpkgs/nixos-26.11";
         home-manager = {
             url = "github:nix-community/home-manager/release-26.11";
             inputs.nixpkgs.follows = "nixpkgs";
         };
         home-config = {
-            #url = "git+file:///home/elliana/Code/nix-home";
-            url = "github:lunapageofspace/nix-home";
+            url = "git+file:///home/elliana/Code/nix-home";
+            #url = "github:lunapageofspace/nix-home";
             inputs.nixpkgs.follows = "nixpkgs";
         };
     };
@@ -47,6 +49,16 @@
                 extra    = { yubikey = true; };
                 desktop  = "hyprland";
             };
+            mediapi = mkHost "mediapi" {
+                system = "aarch64-linux";
+                primaryUser = "nixos";
+                desktop  = null;
+                extraModules = [ modules/kodi ];
+                extraSpecialArgs = { inherit (inputs) nixos-raspberrypi; };
+            };
+        };
+        packages."aarch64-linux" = {
+            mediapi-sdImage = self.nixosConfigurations.mediapi.config.system.build.sdImage;
         };
         checks."x86_64-linux" = {
             legion     = self.nixosConfigurations.legion.config.system.build.toplevel;
