@@ -23,7 +23,7 @@ in {
             group        = "kodi";
             home         = "/var/lib/kodi";
             createHome   = true;
-            extraGroups  = [ "audio" "video" "input" "render" ];
+            extraGroups  = [ "audio" "video" "input" "render" "tty" ];
         };
  
         systemd.services.kodi = {
