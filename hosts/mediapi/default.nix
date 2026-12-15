@@ -11,8 +11,8 @@
     efi.canTouchEfiVariables = false;
     raspberry-pi.bootloader = "kernel";
   };
+  nixpkgs.config.allowUnsupportedSystem = true;
   boot.supportedFilesystems.zfs = lib.mkForce false;
   mediacenter.kodiPackage = nixos-raspberrypi.packages.${pkgs.stdenv.hostPlatform.system}.kodi-gbm;
   sdImage.compressImage = true;
-
 }
