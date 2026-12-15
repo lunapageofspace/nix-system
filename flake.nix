@@ -51,8 +51,8 @@
             };
             mediapi = mkHost "mediapi" {
                 system = "aarch64-linux";
-                primaryUser = "nixos";
-                desktop  = null;
+                primaryUser = "elliana";
+                users = [ modules/users/elliana.nix ];
                 extraModules = [ modules/kodi ];
                 extraSpecialArgs = { inherit (inputs) nixos-raspberrypi; };
             };
