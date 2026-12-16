@@ -2,6 +2,7 @@
     programs.hyprland = {
         enable = true;
         package = pkgs-unstable.hyprland;
+        xwayland.enable = true;
     };
 
     # Enable Display Manager
@@ -14,7 +15,7 @@
                 user = "greeter";
             };
             autologin = {
-                command = "${pkgs.hyprland}/bin/Hyprland";
+                command = "${pkgs.hyprland}/bin/start-hyprland";
                 user = primaryUser;
             };
         };

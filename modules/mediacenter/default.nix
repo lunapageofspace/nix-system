@@ -8,6 +8,7 @@ let
     # usually aren't in a binary cache. jellyfin is pure Python, so it's cheap.
     kodi = config.mediacenter.kodiPackage.withPackages (p: with p; [
         jellyfin
+        osmc-skin
     ]);
 in {
     options.mediacenter.kodiPackage = lib.mkOption {

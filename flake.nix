@@ -51,10 +51,13 @@
             };
             mediapi = mkHost "mediapi" {
                 system = "aarch64-linux";
-                primaryUser = "elliana";
-                users = [ modules/users/elliana.nix ];
-                extraModules = [ modules/kodi ];
+                primaryUser = "media";
+                users = [
+                    modules/users/media.nix
+                    modules/users/elliana.nix
+                ];
                 extraSpecialArgs = { inherit (inputs) nixos-raspberrypi; };
+                desktop  = "hyprland";
             };
         };
         packages."aarch64-linux" = {
