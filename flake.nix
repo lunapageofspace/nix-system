@@ -56,6 +56,7 @@
                     modules/users/media.nix
                     modules/users/elliana.nix
                 ];
+                extraModules = [ modules/mediacenter ];
                 extraSpecialArgs = { inherit (inputs) nixos-raspberrypi; };
                 desktop  = "hyprland";
             };
