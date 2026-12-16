@@ -24,6 +24,8 @@ in
         subUidRanges    = [{ count = 65535; startUid = 100000; }];
     };
 
+    nix.settings.allowed-users = [ "${username}" ];
+
     home-manager.users.${username} = {
         imports = [
             inputs.home-config.homeModules.default
