@@ -50,9 +50,10 @@
         enable = true;
         settings = {
             publish = {
-                enable = true;
-                domain = true;
-                userServices = true;
+                disable-publishing = false;
+                disable-user-service-publishing = false;
+                publish-domain = true;
+                publish-addresses = true;
             };
         };
     };
