@@ -34,7 +34,7 @@
                 extra    = { yubikey = true; };
                 desktop  = "plasma";
             };
-            legion = mkHost "legion" {
+            ees = mkHost "ees" {
                 primaryUser = "elliana";
                 users = [ modules/users/elliana.nix ];
                 extraModules = [ modules/mediacenter ];
