@@ -4,7 +4,7 @@
       enable = true;
       user = primaryUser;
     };
-    defaultSession = "plasma-bigscreen-wayland";
+    defaultSession = lib.mkForce "plasma-bigscreen-wayland";
     sessionPackages = [ pkgs.kdePackages.plasma-bigscreen ];
   };
   programs.kdeconnect.enable = true;
