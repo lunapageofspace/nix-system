@@ -4,27 +4,27 @@
     swapDevices = [ ];
 
     fileSystems."/boot" = {
-        device = "/dev/disk/by-uuid/95B5-7564";
+        device = "/dev/disk/by-uuid/26EE-5FB6";
         fsType = "vfat";
     };
 
     fileSystems."/" = {
-        device = "/dev/disk/by-uuid/00aff2bc-25f4-4f13-9bc0-d0826d820427";
+        device = "/dev/disk/by-uuid/1919299b-3310-4ddd-bb12-4b7cb94e1e55";
         fsType = "btrfs";
         options = [ "subvol=root" "noatime" "discard" "compress=zstd" ];
     };
 
-    fileSystems."/mnt/apollon.zynthovian.xyz" = {
-        device = "apollon.zynthovian.xyz:/srv/media/";
-        fsType = "nfs";
-        options = [
-            "noauto"
-            "_netdev"
-            "retry=0"
-            "timeo=10"
-            "retrans=3"
-            "nfsvers=4.2"
-            "x-systemd.automount"
-        ];
-    };
+    # fileSystems."/mnt/apollon.zynthovian.xyz" = {
+    #     device = "apollon.zynthovian.xyz:/srv/media/";
+    #     fsType = "nfs";
+    #     options = [
+    #         "noauto"
+    #         "_netdev"
+    #         "retry=0"
+    #         "timeo=10"
+    #         "retrans=3"
+    #         "nfsvers=4.2"
+    #         "x-systemd.automount"
+    #     ];
+    # };
 }
