@@ -35,8 +35,11 @@
                 desktop  = "plasma";
             };
             muse = mkHost "muse" {
-                primaryUser = "elliana";
-                users = [ modules/users/elliana.nix ];
+                primaryUser = "media";
+                users = [
+                    modules/users/media.nix
+                    modules/users/elliana.nix
+                ];
                 extraModules = [ modules/mediacenter ];
                 hardware = { gaming = true; };
                 extra    = { yubikey = true; };
