@@ -3,7 +3,6 @@
     autoLogin = {
       enable = true;
       user = primaryUser;
-      relogin = true;
     };
     defaultSession = "plasma-bigscreen-wayland";
     sessionPackages = [ pkgs.kdePackages.plasma-bigscreen ];
