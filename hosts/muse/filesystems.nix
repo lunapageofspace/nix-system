@@ -11,7 +11,7 @@
     fileSystems."/" = {
         device = "/dev/disk/by-uuid/1919299b-3310-4ddd-bb12-4b7cb94e1e55";
         fsType = "btrfs";
-        options = [ "subvol=root" "noatime" "discard" "compress=zstd" ];
+        options = [ "noatime" "discard" "compress=zstd" ];
     };
 
     # fileSystems."/mnt/apollon.zynthovian.xyz" = {
