@@ -42,7 +42,7 @@
                 ];
                 extraModules = [ modules/mediacenter ];
                 hardware = { gaming = true; };
-                extra    = { yubikey = true; };
+                extra    = { yubikey = true; fullDesktop = true; };
                 desktop  = "plasma";
             };
             legion = mkHost "legion" {
