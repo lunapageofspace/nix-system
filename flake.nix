@@ -34,7 +34,7 @@
                 extra    = { yubikey = true; };
                 desktop  = "plasma";
             };
-            ees = mkHost "ees" {
+            muse = mkHost "muse" {
                 primaryUser = "elliana";
                 users = [ modules/users/elliana.nix ];
                 extraModules = [ modules/mediacenter ];
