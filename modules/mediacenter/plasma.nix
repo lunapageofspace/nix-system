@@ -1,4 +1,4 @@
-{ pkgs, primaryUser, ... }: {
+{ lib, pkgs, primaryUser, ... }: {
   services.displayManager = {
     autoLogin = {
       enable = true;
