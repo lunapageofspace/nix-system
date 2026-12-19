@@ -14,7 +14,7 @@ in
     users.groups.${username} = { };
 
     users.users.${username} = {
-        uid = 1001
+        uid = 1001;
         isNormalUser    = true;
         description     = fullname;
         hashedPassword  = passwordHash;
