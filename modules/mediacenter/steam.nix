@@ -7,5 +7,8 @@
       { from = 27031; to = 27035; }
     ];
     allowedTCPPorts = [ 27036 27037 ];
+    extraInputRules = ''
+      ip saddr 172.22.0.2 udp sport 27036 accept
+    '';
   };
 }
