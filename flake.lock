@@ -10,11 +10,11 @@
         "plasma-manager": "plasma-manager"
       },
       "locked": {
-        "lastModified": 1798107277,
-        "narHash": "sha256-zBiu9xTf6K5GIjC3CkBy0N4sT48SZf4oI78//aGs+OI=",
+        "lastModified": 1798107389,
+        "narHash": "sha256-tsvS+czH+CWv29N2Qt+IifwwUBOqFgeq0YiCxaU/ntk=",
         "owner": "lunapageofspace",
         "repo": "nix-home",
-        "rev": "3d74df3490739ed773d7d29691e2f26a697a2504",
+        "rev": "9442ce86459d8c5f6441c70bd87cbc433222a98e",
         "type": "github"
       },
       "original": {
